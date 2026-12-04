@@ -49,3 +49,9 @@ def test_ffmpeg_real_extrai_audio_e_mede_duracao(tmp_path):
     extract_audio(src, dst)
     assert dst.exists()
     assert 1.5 < probe_duration(dst) < 2.5
+
+
+@pytest.mark.parametrize("valor", [float("nan"), float("inf")])
+def test_duracao_nao_finita_levanta(valor):
+    with pytest.raises(MediaError):
+        check_duration(valor)

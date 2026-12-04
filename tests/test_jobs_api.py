@@ -114,3 +114,20 @@ def test_falha_do_llm_vira_erro_sem_vazar_chave(make_client):
     job = client.get(f"/jobs/{_upload(client).json()['id']}").json()
     assert job["state"] == "erro"
     assert "sk-ant" not in job["error"]
+
+
+def test_content_length_acima_do_limite_e_rejeitado_cedo(make_client):
+    client = make_client()
+    r = client.post(
+        "/jobs",
+        content=b"x",
+        headers={"content-length": str(600 * 1024 * 1024), "content-type": "multipart/form-data"},
+    )
+    assert r.status_code == 413
+
+
+def test_job_so_e_reservado_apos_upload_valido(make_client):
+    client = make_client()
+    assert _upload(client, name="x.exe").status_code == 400
+    # a falha de validacao nao pode deixar o app 'ocupado'
+    assert _upload(client).status_code == 200
