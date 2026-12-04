@@ -1,0 +1,18 @@
+métrica: taxa_erro_execucao_pct
+linha de base: 30 pontos, média 2.007, desvio 0.141
+bandas: 1σ=2.148  2σ=2.289  3σ=2.430
+violações:
+  tier 2  2026-11-03  valor 2.4  z=+2.78  (2 de 3 pontos além de 2σ)
+  tier 3  2026-11-04  valor 2.5  z=+3.49  (1 ponto além de 3σ)
+  tier 2  2026-11-04  valor 2.5  z=+3.49  (2 de 3 pontos além de 2σ)
+  tier 3  2026-11-05  valor 2.6  z=+4.20  (1 ponto além de 3σ)
+  tier 2  2026-11-05  valor 2.6  z=+4.20  (2 de 3 pontos além de 2σ)
+  tier 1  2026-11-05  valor 2.6  z=+4.20  (4 de 5 pontos além de 1σ)
+  tier 3  2026-11-06  valor 2.9  z=+6.32  (1 ponto além de 3σ)
+  tier 2  2026-11-06  valor 2.9  z=+6.32  (2 de 3 pontos além de 2σ)
+  tier 1  2026-11-06  valor 2.9  z=+6.32  (4 de 5 pontos além de 1σ)
+  tier 3  2026-11-07  valor 3.4  z=+9.86  (1 ponto além de 3σ)
+  tier 2  2026-11-07  valor 3.4  z=+9.86  (2 de 3 pontos além de 2σ)
+  tier 1  2026-11-07  valor 3.4  z=+9.86  (4 de 5 pontos além de 1σ)
+tier: 3
+ação: propose: Claude propõe (PR para o gate de review ou runbook pré-aprovado)
