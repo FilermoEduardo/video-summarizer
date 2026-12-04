@@ -224,8 +224,10 @@ $("form").addEventListener("submit", async (e) => {
     }
     const j = await r.json();
     poll(j.id, 0);
-  } catch (_) {
-    showError("Falha de conexão com o servidor. Verifique sua rede e tente novamente.", "recebido");
+  } catch (e) {
+    console.error("falha no envio", e);
+    const tec = e && e.message ? " (detalhe técnico: " + e.name + ": " + e.message + ")" : "";
+    showError("Falha de conexão com o servidor. Confirme que o servidor está rodando (abra /health) e tente novamente." + tec, "recebido");
     setBusy(false);
   }
 });
