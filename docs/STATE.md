@@ -3,11 +3,12 @@
 Atualizado em: 2026-12-04 por: agente (Claude)
 
 ## Fase atual
-Fase 2 (spec, aguardando Gate 2) — intent 0001-resumo-video. Modo exercício. Branch feat/0001-resumo-video.
+Fase 3 (plano, aguardando Gate 3) — intent 0001-resumo-video. Modo exercício. Branch feat/0001-resumo-video.
 
 ## Gates aceitos
 | Gate | Artefato | Data | Quem aceitou | SHA |
 |---|---|---|---|---|
+| 2 | spec.md + ADR 0001 | 2026-12-04 | Luiz (PO) | 205d235 |
 | 1 | Fundação (bootstrap, hooks, CI, STATE) | 2026-12-04 | Filermo | 2b3add4 |
 | 0 | intent/0001-resumo-video/intent.md (v2) | 2026-12-04 | Luiz (PO), aceite relatado no chat por Filermo | ffcea9a |
 
@@ -22,6 +23,7 @@ Fase 2 (spec, aguardando Gate 2) — intent 0001-resumo-video. Modo exercício. 
 - 2026-12-04: interface → web; STT → Whisper local; LLM → Anthropic claude-sonnet-5-5 esforço médio; limite 60 min.
 - 2026-12-04: aprovação prévia Arquitetura/SI Positivo → não aplicada (exercício sem produção). Premissa.
 - 2026-12-04: ajustes menores do intent a tratar na spec: saída é exibida na página + download .md (linha 8); métrica de tempo renegociada p/ CPU (linha 11).
+- 2026-12-04: Gate 2 aceito sem ressalvas: corte (link/yt-dlp fica p/ incremento seguinte), upload 500 MB, Whisper base. ADR 0001 aceito.
 - 2026-12-04: framework web FastAPI (Filermo); ADR 0001 proposto.
 - 2026-12-04: repo público (decisão do Filermo) — nunca commitar segredos nem mídia/transcrição reais.
 - 2026-12-04: ferramentas instaladas via winget: ffmpeg, yt-dlp, gh, jq.
@@ -38,5 +40,5 @@ Fase 2 (spec, aguardando Gate 2) — intent 0001-resumo-video. Modo exercício. 
 - Nenhum.
 
 ## Próximos passos
-1. Gate 2: Luiz (PO) aceita spec.md e ADR 0001.
-2. Fase 3: plan.md (plan mode), 2 incrementos.
+1. Gate 3: Filermo aceita plan.md.
+2. Fase 4-5: incremento 0 (skeleton) e 1 (upload ponta a ponta), Luiz no teclado.
