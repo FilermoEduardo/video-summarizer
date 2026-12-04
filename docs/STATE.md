@@ -1,0 +1,38 @@
+# Estado do projeto
+
+Atualizado em: 2026-12-04 por: agente (Claude)
+
+## Fase atual
+Fase 1 (fundação) — intent 0001-resumo-video. Modo exercício. Branch feat/0001-resumo-video.
+
+## Gates aceitos
+| Gate | Artefato | Data | Quem aceitou | SHA |
+|---|---|---|---|---|
+| 0 | intent/0001-resumo-video/intent.md (v2) | 2026-12-04 | Luiz (PO), aceite relatado no chat por Filermo | ffcea9a |
+
+## Papéis
+- Pessoa 1 = Filermo; Pessoa 2 = Luiz.
+- Bloco 1 (Fases 0–3): Filermo engenheiro; Luiz PO (Gates 0 e 2); Filermo aceita o plano (Gate 3).
+- Bloco 2 (Fases 4–7): Luiz engenheiro de build; Filermo code owner, release manager e dono do serviço.
+
+## Premissas e respostas
+- 2026-12-04: briefing → próprio (resumo de vídeo por link/arquivo), não os do exercício.
+- 2026-12-04: stack → Python + pytest + ruff; GitHub (repo privado FilermoEduardo/video-summarizer, main inicial com README).
+- 2026-12-04: interface → web; STT → Whisper local; LLM → Anthropic claude-sonnet-5-5 esforço médio; limite 60 min.
+- 2026-12-04: aprovação prévia Arquitetura/SI Positivo → não aplicada (exercício sem produção). Premissa.
+- 2026-12-04: ajustes menores do intent a tratar na spec: saída é exibida na página + download .md (linha 8); métrica de tempo renegociada p/ CPU (linha 11).
+- 2026-12-04: ferramentas instaladas via winget: ffmpeg, yt-dlp, gh, jq.
+
+## Perguntas pendentes
+- Framework web e tamanho do modelo Whisper → ADR na spec (Fase 2).
+
+## Ações pendentes do humano
+- Filermo: definir ANTHROPIC_API_KEY como variável de ambiente do usuário (pendente; necessária no incremento 1).
+- Filermo: ativar proteção de branch em main no GitHub (PR obrigatório, checks obrigatórios) — pendente, ação humana.
+- gh autenticado: feito.
+
+## Bloqueios
+- Nenhum.
+
+## Próximos passos
+1. Fase 2: spec.md + 1 ADR (Gate 2, PO Luiz).
