@@ -3,11 +3,12 @@
 Atualizado em: 2026-12-04 por: agente (Claude)
 
 ## Fase atual
-Fase 3 (plano, aguardando Gate 3) — intent 0001-resumo-video. Modo exercício. Branch feat/0001-resumo-video.
+Fase 4-5 (build), incremento 0 (walking skeleton) em andamento; Bloco 2: Luiz no teclado — intent 0001-resumo-video. Modo exercício. Branch feat/0001-resumo-video.
 
 ## Gates aceitos
 | Gate | Artefato | Data | Quem aceitou | SHA |
 |---|---|---|---|---|
+| 3 | plan.md (2 incrementos) | 2026-12-04 | Filermo (aceite explícito no chat) | 97b5965 |
 | 2 | spec.md + ADR 0001 | 2026-12-04 | Luiz (PO) | 205d235 |
 | 1 | Fundação (bootstrap, hooks, CI, STATE) | 2026-12-04 | Filermo | 2b3add4 |
 | 0 | intent/0001-resumo-video/intent.md (v2) | 2026-12-04 | Luiz (PO), aceite relatado no chat por Filermo | ffcea9a |
@@ -40,5 +41,5 @@ Fase 3 (plano, aguardando Gate 3) — intent 0001-resumo-video. Modo exercício.
 - Nenhum.
 
 ## Próximos passos
-1. Gate 3: Filermo aceita plan.md.
-2. Fase 4-5: incremento 0 (skeleton) e 1 (upload ponta a ponta), Luiz no teclado.
+1. Incremento 0 (skeleton): pyproject, /health, Makefile real, CI.
+2. Incremento 1: upload ponta a ponta (CA-01..CA-06).

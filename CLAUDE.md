@@ -8,10 +8,12 @@ Exercício da esteira SDLC AI-native. Chave só em `ANTHROPIC_API_KEY` (nunca em
 - Intenção, spec e plano de cada mudança ficam em intent/<id>-<slug>/.
 
 ## Commands
-- Build: make build   (a definir no walking skeleton)
-- Test: make test
-- Lint: make lint
-- Run: make run
+- Setup (1x): python -m venv .venv  (o Makefile usa .venv se existir)
+- Build: make build   (pip install -e ".[dev]" + compileall)
+- Test: make test     (pytest, sem os testes `slow`)
+- Lint: make lint     (ruff)
+- Run: make run       (uvicorn em 127.0.0.1:8000)
+- Windows: `make` vem do winget (ezwinports.make); rode em Git Bash.
 
 ## Conventions
 - Python 3.11+ (máquina: 3.13), pytest, ruff. Framework web e modelo Whisper: ver ADR da spec.

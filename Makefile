@@ -1,10 +1,22 @@
 .PHONY: build test lint run
 
+# Usa o venv local se existir (.venv); senão, o python do PATH (CI).
+ifeq ($(OS),Windows_NT)
+VENV_PY := .venv/Scripts/python
+else
+VENV_PY := .venv/bin/python
+endif
+PY := $(if $(or $(wildcard $(VENV_PY)),$(wildcard $(VENV_PY).exe)),$(VENV_PY),python)
+
 build:
-	@echo "TODO: implementar no walking skeleton" && exit 1
+	$(PY) -m pip install -q -e ".[dev]"
+	$(PY) -m compileall -q app
+
 test:
-	@echo "TODO: implementar no walking skeleton" && exit 1
+	$(PY) -m pytest -m "not slow"
+
 lint:
-	@echo "TODO: implementar no walking skeleton" && exit 1
+	$(PY) -m ruff check .
+
 run:
-	@echo "TODO: implementar no walking skeleton" && exit 1
+	$(PY) -m uvicorn app.main:app --host 127.0.0.1 --port 8000
