@@ -43,7 +43,11 @@ def fmt_time(seconds: float) -> str:
 
 
 def format_transcript(segments: list[Segment]) -> str:
-    return "\n".join(f"[{fmt_time(s.start)}] {s.text}" for s in segments)
+    # a fala nao pode fechar o delimitador <transcricao> do prompt
+    return "\n".join(
+        f"[{fmt_time(s.start)}] {s.text.replace('</transcricao>', '[/transcricao]')}"
+        for s in segments
+    )
 
 
 def parse_summary(raw: str) -> SummaryParts:

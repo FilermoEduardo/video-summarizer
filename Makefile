@@ -1,5 +1,7 @@
 .PHONY: build test lint run
 
+PORT ?= 8000   # ex.: make run PORT=8077
+
 # Usa o venv local se existir (.venv); senão, o python do PATH (CI).
 ifeq ($(OS),Windows_NT)
 VENV_PY := .venv/Scripts/python
@@ -19,4 +21,4 @@ lint:
 	$(PY) -m ruff check .
 
 run:
-	$(PY) -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+	$(PY) -m uvicorn app.main:app --host 127.0.0.1 --port $(PORT)
