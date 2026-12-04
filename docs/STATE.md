@@ -3,7 +3,7 @@
 Atualizado em: 2026-12-04 por: agente (Claude)
 
 ## Fase atual
-Fase 4-5 (build), incremento 0 (walking skeleton) em andamento; Bloco 2: Luiz no teclado — intent 0001-resumo-video. Modo exercício. Branch feat/0001-resumo-video.
+Fase 6 (PR e review) — incrementos 0 e 1 implementados; aguardando code owner (Filermo). Bloco 2: Luiz no teclado — intent 0001-resumo-video. Modo exercício. Branch feat/0001-resumo-video.
 
 ## Gates aceitos
 | Gate | Artefato | Data | Quem aceitou | SHA |
@@ -37,9 +37,16 @@ Fase 4-5 (build), incremento 0 (walking skeleton) em andamento; Bloco 2: Luiz no
 - Proteção de branch em main: FEITA em 2026-12-04 (PR obrigatório, sem bypass, sem force push/deleção), verificada via gh. Repo tornado PÚBLICO para habilitar (plano free). Checks obrigatórios: marcar após o 1º run do CI.
 - gh autenticado: feito.
 
+## Achados do verifier (incremento 1) e destino
+- Corrigidos (f6fd8f2): Content-Length > 500 MB recusado cedo; job reservado só após upload; NaN/inf na duração; `</transcricao>` na fala; porta configurável (`make run PORT=`).
+- Aceitos/residuais: Starlette ainda grava no disco uploads chunked sem Content-Length; jobs nunca expirados da memória; duração medida pelo container (pode mentir); testes de CA-04/CA-01 fracos (só `in`/fakes); logs só com duração total.
+- NÃO verificado: Whisper real + API Anthropic ponta a ponta (precisa ANTHROPIC_API_KEY, ação humana); CI no GitHub (roda no PR).
+- Processo uvicorn de teste do verifier pode ter ficado na porta 8077: encerrar manualmente.
+
 ## Bloqueios
 - Nenhum.
 
 ## Próximos passos
-1. Incremento 0 (skeleton): pyproject, /health, Makefile real, CI.
-2. Incremento 1: upload ponta a ponta (CA-01..CA-06).
+1. Filermo (code owner): revisar o PR no GitHub, comentar/aceitar e fazer o merge.
+2. Demo real (humano): definir ANTHROPIC_API_KEY e rodar `make run PORT=8077` com mídia pública curta.
+3. Fase 7 simulada e intent 0002 (próximo incremento: link/yt-dlp).
