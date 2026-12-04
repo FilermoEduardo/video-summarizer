@@ -1,0 +1,31 @@
+[project]
+name = "video-summarizer"
+version = "0.1.0"
+description = "Resumo detalhado de video por arquivo (e link, no futuro) com Whisper local e Claude"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "python-multipart",
+  "anthropic",
+  "faster-whisper",
+  # fastapi 0.165 chama opentelemetry._logs.get_logger com assinatura incompativel na 1.46
+  "opentelemetry-api<1.46",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "ruff"]
+
+[tool.setuptools]
+packages = ["app"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["RUF012"]  # classes falsas de teste
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: testes de integracao reais (ffmpeg/Whisper); rode com pytest -m slow"]
