@@ -2,10 +2,81 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>video-summarizer</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+    .card { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; margin-top: 1rem; }
+    button { padding: .5rem 1rem; }
+    pre { white-space: pre-wrap; background: #f6f6f6; padding: 1rem; border-radius: 8px; }
+    .erro { color: #b00020; }
+    .aviso { font-size: .85rem; color: #555; }
+  </style>
 </head>
 <body>
   <h1>video-summarizer</h1>
-  <p>Em construção: resumo detalhado de vídeo.</p>
+  <p>Envie um vídeo ou áudio (até 60 min, 500 MB) e receba um resumo detalhado em PT-BR.</p>
+  <p class="aviso">Formatos: mp4, mkv, webm, mp3, wav, m4a. O áudio é transcrito localmente; só o
+    texto é enviado ao serviço de resumo. Use apenas conteúdo que você pode compartilhar.</p>
+
+  <form id="form" class="card">
+    <input type="file" id="file" accept=".mp4,.mkv,.webm,.mp3,.wav,.m4a" required>
+    <button type="submit" id="go">Resumir</button>
+  </form>
+
+  <div id="status" class="card" hidden></div>
+  <div id="result" class="card" hidden>
+    <pre id="md"></pre>
+    <a id="dl" download>Baixar .md</a>
+  </div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const ROTULO = {
+  recebido: "Recebido…", extraindo: "Extraindo áudio…", transcrevendo: "Transcrevendo (pode levar vários minutos)…",
+  resumindo: "Resumindo…", pronto: "Pronto!", erro: "Erro",
+};
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("result").hidden = true;
+  const fd = new FormData();
+  fd.append("file", $("file").files[0]);
+  $("go").disabled = true;
+  show("Enviando…");
+  const r = await fetch("/jobs", { method: "POST", body: fd });
+  if (!r.ok) {
+    const j = await r.json().catch(() => ({}));
+    show("Erro: " + (j.detail || r.status), true);
+    $("go").disabled = false;
+    return;
+  }
+  poll((await r.json()).id);
+});
+
+function show(text, isErr) {
+  const s = $("status");
+  s.hidden = false;
+  s.textContent = text;
+  s.className = "card" + (isErr ? " erro" : "");
+}
+
+async function poll(id) {
+  const j = await (await fetch("/jobs/" + id)).json();
+  if (j.state === "pronto") {
+    show(ROTULO.pronto);
+    $("md").textContent = j.markdown;
+    $("dl").href = "/jobs/" + id + "/download";
+    $("result").hidden = false;
+    $("go").disabled = false;
+  } else if (j.state === "erro") {
+    show("Erro: " + j.error, true);
+    $("go").disabled = false;
+  } else {
+    show(ROTULO[j.state] || j.state);
+    setTimeout(() => poll(id), 2000);
+  }
+}
+</script>
 </body>
 </html>

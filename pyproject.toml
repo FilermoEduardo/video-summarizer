@@ -23,6 +23,9 @@ packages = ["app"]
 line-length = 100
 target-version = "py311"
 
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["RUF012"]  # classes falsas de teste
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["slow: testes de integracao reais (ffmpeg/Whisper); rode com pytest -m slow"]

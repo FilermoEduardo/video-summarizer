@@ -22,8 +22,9 @@ Exercício da esteira SDLC AI-native. Chave só em `ANTHROPIC_API_KEY` (nunca em
 - Nunca editar teste para fazê-lo passar.
 
 ## Architecture
-- <pastas principais e o que cada uma faz: preencher após a spec>
-- <o que nunca editar, como arquivos gerados>
+- app/main.py (rotas FastAPI, create_app), jobs.py (pipeline + estado em memória), media.py (ffprobe/ffmpeg, limites), transcribe.py (faster-whisper), summarize.py (Anthropic claude-sonnet-5-5), static/index.html.
+- STT e LLM entram por injeção (Deps); testes usam fakes em tests/conftest.py. Teste real: `pytest -m slow` (precisa de ffmpeg).
+- Nunca editar: .venv/, .env (só o humano).
 
 ## Things Claude gets wrong
 - <adicionar após o segundo erro>
