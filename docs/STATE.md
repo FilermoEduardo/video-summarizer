@@ -21,6 +21,7 @@ Fase 1 (fundação) — intent 0001-resumo-video. Modo exercício. Branch feat/0
 - 2026-12-04: interface → web; STT → Whisper local; LLM → Anthropic claude-sonnet-5-5 esforço médio; limite 60 min.
 - 2026-12-04: aprovação prévia Arquitetura/SI Positivo → não aplicada (exercício sem produção). Premissa.
 - 2026-12-04: ajustes menores do intent a tratar na spec: saída é exibida na página + download .md (linha 8); métrica de tempo renegociada p/ CPU (linha 11).
+- 2026-12-04: repo público (decisão do Filermo) — nunca commitar segredos nem mídia/transcrição reais.
 - 2026-12-04: ferramentas instaladas via winget: ffmpeg, yt-dlp, gh, jq.
 
 ## Perguntas pendentes
@@ -28,7 +29,7 @@ Fase 1 (fundação) — intent 0001-resumo-video. Modo exercício. Branch feat/0
 
 ## Ações pendentes do humano
 - Filermo: definir ANTHROPIC_API_KEY como variável de ambiente do usuário (pendente; necessária no incremento 1).
-- Filermo: ativar proteção de branch em main no GitHub (PR obrigatório, checks obrigatórios) — pendente, ação humana.
+- Proteção de branch em main: FEITA em 2026-12-04 (PR obrigatório, sem bypass, sem force push/deleção), verificada via gh. Repo tornado PÚBLICO para habilitar (plano free). Checks obrigatórios: marcar após o 1º run do CI.
 - gh autenticado: feito.
 
 ## Bloqueios
