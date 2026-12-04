@@ -39,8 +39,10 @@ def probe_duration(path: Path) -> float:
     try:
         out = subprocess.run(cmd, capture_output=True, text=True, timeout=60, check=True)
         return float(out.stdout.strip())
-    except (subprocess.SubprocessError, ValueError, FileNotFoundError) as exc:
-        raise MediaError("arquivo de midia invalido ou ffprobe indisponivel") from exc
+    except FileNotFoundError as exc:
+        raise MediaError("ffprobe nao encontrado no servidor (instale o ffmpeg)") from exc
+    except (subprocess.SubprocessError, ValueError) as exc:
+        raise MediaError("arquivo de midia invalido ou corrompido") from exc
 
 
 def extract_audio(src: Path, dst: Path) -> None:
@@ -48,5 +50,7 @@ def extract_audio(src: Path, dst: Path) -> None:
     cmd = ["ffmpeg", "-y", "-i", str(src), "-vn", "-ac", "1", "-ar", "16000", str(dst)]
     try:
         subprocess.run(cmd, capture_output=True, timeout=1800, check=True)
-    except (subprocess.SubprocessError, FileNotFoundError) as exc:
+    except FileNotFoundError as exc:
+        raise MediaError("ffmpeg nao encontrado no servidor (instale o ffmpeg)") from exc
+    except subprocess.SubprocessError as exc:
         raise MediaError("falha ao extrair o audio (arquivo sem trilha de audio?)") from exc

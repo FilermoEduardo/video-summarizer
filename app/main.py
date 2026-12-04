@@ -3,7 +3,7 @@ import tempfile
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import BackgroundTasks, FastAPI, File, HTTPException, Request, UploadFile
+from fastapi import BackgroundTasks, FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 
 from app.jobs import Deps, JobStore, run_job
@@ -15,6 +15,60 @@ __all__ = ["Deps", "app", "create_app"]
 
 STATIC_DIR = Path(__file__).parent / "static"
 CHUNK = 1024 * 1024
+
+
+class _TooLarge(Exception):
+    pass
+
+
+class BodyLimitMiddleware:
+    """Limita o corpo da requisicao (ASGI puro, sem dependencias).
+
+    1) Content-Length declarado acima do limite (+1 MB de envelope multipart): 413 imediato.
+    2) Sem Content-Length (chunked): conta os bytes recebidos e aborta com 413 ao passar do
+       limite, antes de o parser multipart acumular o corpo inteiro em disco/memoria.
+    """
+
+    def __init__(self, app) -> None:
+        self.app = app
+
+    async def __call__(self, scope, receive, send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        limit = MAX_UPLOAD_BYTES + CHUNK
+        headers = dict(scope.get("headers") or [])
+        declared = headers.get(b"content-length", b"").decode("latin-1")
+        response = JSONResponse({"detail": "arquivo acima de 500 MB"}, status_code=413)
+        if declared.isdigit() and int(declared) > limit:
+            await response(scope, receive, send)
+            return
+
+        received = 0
+        exceeded = False
+
+        async def counting_receive():
+            nonlocal received, exceeded
+            message = await receive()
+            if message["type"] == "http.request":
+                received += len(message.get("body", b""))
+                if received > limit:
+                    exceeded = True
+                    raise _TooLarge
+            return message
+
+        async def guarded_send(message):
+            # O parser multipart do Starlette converte a excecao em 400; trocamos por 413.
+            if exceeded:
+                return
+            await send(message)
+
+        try:
+            await self.app(scope, counting_receive, guarded_send)
+        except _TooLarge:
+            pass
+        if exceeded:
+            await response(scope, receive, send)
 
 
 def default_deps() -> Deps:
@@ -31,13 +85,8 @@ def create_app(deps: Deps | None = None) -> FastAPI:
     store = JobStore()
     app.state.deps = deps or default_deps()
 
-    @app.middleware("http")
-    async def limit_body(request: Request, call_next):
-        # Recusa cedo pelo Content-Length (margem de 1 MB para o envelope multipart).
-        declared = request.headers.get("content-length", "")
-        if declared.isdigit() and int(declared) > MAX_UPLOAD_BYTES + CHUNK:
-            return JSONResponse({"detail": "arquivo acima de 500 MB"}, status_code=413)
-        return await call_next(request)
+    app.add_middleware(BodyLimitMiddleware)
+    app.state.store = store
 
     @app.get("/health")
     def health() -> dict[str, str]:

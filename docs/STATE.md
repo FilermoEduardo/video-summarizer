@@ -41,7 +41,8 @@ Fase 6 (PR e review) — incrementos 0 e 1 implementados; aguardando code owner 
 - Corrigidos (f6fd8f2): Content-Length > 500 MB recusado cedo; job reservado só após upload; NaN/inf na duração; `</transcricao>` na fala; porta configurável (`make run PORT=`).
 - Aceitos/residuais: Starlette ainda grava no disco uploads chunked sem Content-Length; jobs nunca expirados da memória; duração medida pelo container (pode mentir); testes de CA-04/CA-01 fracos (só `in`/fakes); logs só com duração total.
 - NÃO verificado: Whisper real + API Anthropic ponta a ponta (precisa ANTHROPIC_API_KEY, ação humana); CI no GitHub (roda no PR).
-- Processo uvicorn de teste do verifier pode ter ficado na porta 8077: encerrar manualmente.
+- Processo uvicorn antigo do verifier ficou na porta 8077 (PID 38400, código velho): encerrar manualmente. Porta 8000 é do Windows (PID 4): usar `make run PORT=8077` ou outra.
+- Subagentes (design, testes, sistema): TTL de jobs, logs por etapa, rechecagem da duração do áudio, limite de corpo via middleware (413 sem Content-Length), nova UI, +40 testes (robustez e slow).
 
 ## Bloqueios
 - Nenhum.

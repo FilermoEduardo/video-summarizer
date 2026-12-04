@@ -64,6 +64,29 @@ def make_client(probe):
     return _make
 
 
+@pytest.fixture
+def tmp_root(tmp_path, monkeypatch) -> Path:
+    """Redireciona tempfile.mkdtemp para um diretorio controlado do teste."""
+    import tempfile
+
+    root = tmp_path / "tmproot"
+    root.mkdir()
+    monkeypatch.setattr(tempfile, "tempdir", str(root))
+    return root
+
+
+def get_store(client: TestClient):
+    """Recupera o JobStore (fechado em create_app) pelo closure da rota de status."""
+    from app.jobs import JobStore
+
+    for route in client.app.routes:
+        if getattr(route, "path", "") == "/jobs/{job_id}":
+            for cell in route.endpoint.__closure__ or ():
+                if isinstance(cell.cell_contents, JobStore):
+                    return cell.cell_contents
+    raise AssertionError("JobStore nao encontrado")
+
+
 @pytest.fixture(autouse=True)
 def _no_real_key(monkeypatch):
     # Garante que nenhum teste usa uma chave real por engano.
